@@ -8,25 +8,27 @@
 
 **Every call becomes a note, in a place you own.**
 
-Record or import a call on your iPhone. Callfolio transcribes it on the phone, writes a proper note,<br>
+Record or import a call on your phone. Callfolio transcribes it right there, writes a proper note,<br>
 and saves it to your files, Google Drive or Obsidian. Use your own AI key, or no cloud at all.
 
-`iPhone · iOS 18+` &nbsp;·&nbsp; `SwiftUI` &nbsp;·&nbsp; `MIT` &nbsp;·&nbsp; `no account · no server · no tracking`
+`iPhone` &nbsp;·&nbsp; `Android` &nbsp;·&nbsp; `MIT` &nbsp;·&nbsp; `no account · no server · no tracking`
+
+[Install](#install-it) &nbsp;·&nbsp; [Privacy](PRIVACY.md) &nbsp;·&nbsp; [Contribute](CONTRIBUTING.md)
 
 </div>
 
 <p align="center">
-  <img src="docs/images/calls.png" width="24%" alt="The list of calls, each with a short summary">
-  <img src="docs/images/detail.png" width="24%" alt="A finished note: summary, sections and quotes with timestamps">
-  <img src="docs/images/recipes.png" width="24%" alt="Recipes, the templates for notes">
-  <img src="docs/images/settings.png" width="24%" alt="Settings, with the choice of AI provider">
+  <img src="docs/images/iphone-calls.png" width="24%" alt="iPhone: the list of calls, each with a short summary">
+  <img src="docs/images/iphone-detail.png" width="24%" alt="iPhone: a finished note with a summary, sections and quotes with timestamps">
+  <img src="docs/images/android-transcript.png" width="24%" alt="Android: the transcript, with the name of each speaker">
+  <img src="docs/images/android-calls.png" width="24%" alt="Android: the list of calls, with buttons to record and import">
 </p>
 
-<p align="center"><sub>The calls in these pictures are made up.</sub></p>
+<p align="center"><sub>Left: iPhone. Right: Android. The calls in these pictures are made up.</sub></p>
 
 ## What it does
 
-1. **Gets the call in.** Record in the app, import or share an audio file, or let a [Bluetooth call recorder](#the-bluetooth-recorder) sync by itself.
+1. **Gets the call in.** Record in the app, or import or share an audio file. On Android, it can pick up [the calls your phone records itself](#calls-your-android-phone-records-itself). A [Bluetooth call recorder](#the-bluetooth-recorder) syncs by itself.
 2. **Transcribes it, for free, on the phone.** Whisper hears the words and a second model works out who said them. No key needed, and the audio stays on the device.
 3. **Writes the note.** The model you choose reads the transcript, picks the recipe that fits (customer interview, meeting, voice note, or one you write) and fills it in: summary, quotes with timestamps, tasks with owners, and a diagram when one helps.
 4. **Saves it where you want.** No export step and no lock-in.
@@ -37,13 +39,13 @@ and saves it to your files, Google Drive or Obsidian. Use your own AI key, or no
 
 | Where | How | What you get |
 |---|---|---|
-| **On the iPhone** | Works straight away, nothing to set up | Markdown files, in the Files app |
-| **iCloud Drive** | Pick a folder once | Markdown files, on all your devices |
+| **On the phone** | Works straight away, nothing to set up | Markdown files, in the Files app or in Documents |
+| **iCloud Drive** (iPhone), or any folder | Pick a folder once | Markdown files, wherever that folder syncs to |
 | **Obsidian** | Pick your vault. Callfolio notices, and formats for it | Properties, callouts, tasks and a folded transcript |
-| **Google Drive** | Sign in. [Your build needs a free Google ID](docs/GOOGLE_DRIVE.md) | Google Docs, or Markdown files |
+| **Google Drive** | Sign in. [Needs your own build with a free Google ID](docs/GOOGLE_DRIVE.md) | Google Docs, or Markdown files |
 | **Everything else** | Share from the note | Text or a file, to Notion, Notes, WhatsApp, mail… |
 
-Personal calls, and calls with bank details, ID numbers or passwords, stay in the app.
+Personal calls, and calls with bank details, ID numbers or passwords, stay in the app. If you edit a note and later summarize the call again, your version is kept and the new one is saved next to it.
 
 ## Keep it private
 
@@ -61,9 +63,10 @@ You can switch at any time in Settings. Anything with an OpenAI-style API works 
 > Small local models get facts wrong. In our test, a 4-billion-parameter model turned "40 croissants" into "40 miles" and Tuesday into Wednesday. Use the largest model your computer can run, and check names, numbers and dates against the transcript.
 
 - There is no Callfolio server, account, analytics or crash reporting. The app talks only to the services you choose, and to Hugging Face to download speech models.
-- API keys are kept in the iPhone's Keychain. None are built into the app, and a test checks that.
+- API keys are kept in the iPhone's Keychain, or encrypted with a key from Android's Keystore. None are built into the app.
 - Audio stays in the app and is deleted after 30 days (you can change that). It is never saved next to your notes.
 - With Soniox, the upload is deleted from their servers once the transcript is back.
+- The whole story, service by service, is in [PRIVACY.md](PRIVACY.md).
 - Plain `http` addresses are accepted only on your own network.
 
 **Ask before you record.** In many places, recording a call without telling everyone on it is illegal. Knowing the rules where you and the other person are is up to you.
@@ -87,64 +90,79 @@ Unused credits do not roll over. Details and current amounts are in [Anthropic's
 
 ## Speech models
 
-| Model | Download | Good for |
-|---|---|---|
-| Small | 217 MB | Clear English, older phones |
-| Large v3 Turbo | 627 MB | The best all-round choice, about 100 languages |
-| Hebrew (ivrit.ai) | 900 MB | Hebrew calls |
+| Model | iPhone | Android | Good for |
+|---|---|---|---|
+| Small | 217 MB | 408 MB | Clear English, older phones |
+| Large v3 Turbo | 627 MB | 1.1 GB | The best all-round choice, about 100 languages |
+| Hebrew (ivrit.ai) | 900 MB | 1.1 GB | Hebrew calls |
 
-You download one once, in Settings. Long calls take a few minutes, and Callfolio has to stay open while it works because iOS pauses apps in the background.
+You download one once, in Settings. On Android, the two large ones need a phone with 8 GB of memory. Long calls take a few minutes. Android goes on with the screen off; on iPhone, Callfolio has to stay open, because iOS pauses apps in the background.
 
 ## Install it
+
+### Android
+
+You need Android 10 or later on a 64-bit ARM phone, which is almost any recent one.
+
+Download the APK from the [latest release](../../releases/latest) and open it. Android asks once whether your browser may install apps. Or build it yourself, with JDK 21 and the Android SDK:
+
+```sh
+git clone <this repository> callfolio && cd callfolio/android
+./gradlew installDebug        # with the phone plugged in and USB debugging on
+```
+
+### iPhone
 
 You need a Mac with Xcode 26, an iPhone with iOS 18 or later, and an Apple ID.
 
 ```sh
 brew install xcodegen
-git clone <this repository> callfolio && cd callfolio
+git clone <this repository> callfolio && cd callfolio/ios
 cp Config/Local.xcconfig.example Config/Local.xcconfig   # then put in your team id and an app id
 tools/install-iphone.sh                                  # with the iPhone plugged in
 ```
 
 With a free Apple ID, apps you install this way stop opening after 7 days and need installing again. A paid developer account makes that a year.
 
-To look around first, run it in the simulator with made-up calls:
+To look around first, start either app [with made-up calls](CONTRIBUTING.md#look-around-with-made-up-calls).
 
-```sh
-xcodegen generate && open Callfolio.xcodeproj   # add --demo under Scheme › Run › Arguments, then press Run
-```
+## Calls your Android phone records itself
+
+Many Android phones have a call recorder built in, depending on the maker and the country. Turn it on in the Phone app, then go to Callfolio › Settings › *Phone's call recordings* and pick the folder where the phone keeps them. From then on, each new recording becomes a note by itself. Callfolio checks when you open it and about twice an hour. The files stay where they are.
+
+Apps on iPhone and Android are not allowed to record a phone call themselves. To get a call in on an iPhone, share the recording to Callfolio or use a Bluetooth recorder.
 
 ## The Bluetooth recorder
 
-Callfolio works without any hardware. If you own a FOCASE clip-on call recorder, it can also find it, download new recordings in the background, and tidy up the device after a period you set.
+Callfolio works without any hardware. If you own a FOCASE clip-on call recorder, it can also find it, download new recordings in the background, and, if you turn that on, tidy up the device after a period you set.
 
 | Recorder | State |
 |---|---|
-| `S100525` | The Bluetooth code was developed and used with a real one |
+| `S100525` | The iPhone code was developed and used with a real one. The Android code is a port of it, so far tested against a simulated recorder only |
 | Other families | Written and tested against a simulated recorder only. [Reports are welcome](docs/PROTOCOL.md) |
 
-The protocol is written down in [docs/PROTOCOL.md](docs/PROTOCOL.md), so you can build your own client. `tools/fake-recorder.sh` turns a Mac into a pretend recorder, so you don't need to own one to work on it. This project is not affiliated with or endorsed by FOCASE.
+The protocol is written down in [docs/PROTOCOL.md](docs/PROTOCOL.md), so you can build your own client. `ios/tools/fake-recorder.sh` turns a Mac into a pretend recorder, so you don't need to own one to work on it. This project is not affiliated with or endorsed by FOCASE.
+
+## How far along is it?
+
+Version 0.3, and young. Both apps have been tested in simulators from start to finish, with real speech models, and both have a suite of automatic tests. The cloud services are tested against stand-ins that answer the way their documentation says, not yet with every real account. If something doesn't work with your provider, phone or recorder, please [open an issue](../../issues/new/choose).
 
 ## How it is built
 
-```
-Callfolio/Recorder   Bluetooth: pairing, sync, resume, and what the recorder is allowed to delete
-Callfolio/Services   Pipeline → WhisperTranscriber or SonioxClient → NoteWriter → NoteBuilder → NoteFolder or GoogleDrive
-                     LanguageModel is one small protocol: ClaudeClient and OpenAIStyleClient implement it
-Callfolio/Views      SwiftUI screens
-CallfolioTests       Unit tests, a simulated recorder, and optional live tests with real models
-```
+Two native apps with the same prompts, recipes, note format and look:
 
-It is a native Swift app, not Expo or React Native, because it depends on background Bluetooth, Live Activities and running speech models on the phone's own chip. Run the tests with:
+| | [`ios/`](ios) | [`android/`](android) |
+|---|---|---|
+| Language | Swift, SwiftUI | Kotlin, Jetpack Compose |
+| Speech | WhisperKit and SpeakerKit | sherpa-onnx |
+| Claude | HTTPS | Anthropic's Java SDK |
 
-```sh
-xcodebuild test -project Callfolio.xcodeproj -scheme Callfolio -destination 'platform=iOS Simulator,name=iPhone 17 Pro' CODE_SIGN_IDENTITY=-
-```
+They are not Expo or React Native, because they depend on background Bluetooth, background work and running speech models on the phone's own chip. Where things are, how to run the tests and how to add a provider or a place to save: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Help wanted
 
-- **Android.** This would be a new Kotlin app. The [Bluetooth protocol](docs/PROTOCOL.md), prompts, recipes and note format carry over; the interface, Bluetooth code and background work do not.
-- **More places to save:** Notion, Dropbox, OneDrive. `GoogleDrive.swift` is a good starting point.
+- **Reports from real phones,** above all from Android phones: which model, which call recorder, what happened.
+- **More places to save:** Notion, Dropbox, OneDrive.
 - **Other recorders.** If you have a FOCASE model that isn't the `S100525`, a Bluetooth log helps a lot.
 - **Recipes.** Share the ones that work for you.
 - **More languages** for the app itself, which is in English today.

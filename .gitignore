@@ -1,5 +1,9 @@
 # Your identity and keys never belong in the repo
-Config/Local.xcconfig
+**/Config/Local.xcconfig
+local.properties
+keystore.properties
+*.jks
+*.keystore
 *.p8
 *.p12
 *.mobileprovision
@@ -17,5 +21,12 @@ DerivedData/
 xcuserdata/
 .swiftpm/
 Package.resolved
+
+# Android
+.gradle/
+.kotlin/
+android/app/libs/*.aar
+*.apk
+*.aab
 
 .DS_Store

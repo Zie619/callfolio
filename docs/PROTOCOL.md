@@ -106,12 +106,15 @@ The **name** is the 14 raw bytes from the list entry; send them back unchanged. 
 
 ## 9. Where it lives in the code
 
-- `Callfolio/Recorder/RecorderProtocol.swift`: names, frames, parsers. Factory reset, password and settings commands are left
-  out on purpose, and a test checks that none is ever sent.
-- `Callfolio/Recorder/BLELink.swift`: CoreBluetooth, with background reconnect.
-- `Callfolio/Recorder/RecorderClient.swift`: list, download with resume, delete, clock, info.
-- `Callfolio/Recorder/RecorderAudio.swift`: recognises the audio by its bytes. Opus and AMR are decoded.
-- `Callfolio/Recorder/RecorderSync.swift`: pairing, sync, and deletion from the recorder (only of recordings Callfolio has saved,
-  after the keep period, and only once a download from that recorder has been verified).
-- `Callfolio/Recorder/FakeRecorder.swift`: plays the recorder's side, for tests. `tools/fake-recorder.sh` runs it on a Mac over
-  real Bluetooth, so you can work on this without owning the hardware.
+The iPhone app has it in `ios/Callfolio/Recorder/`, the Android app in `android/app/src/main/java/app/callfolio/recorder/`.
+
+| What | iPhone | Android |
+|---|---|---|
+| Names, frames, parsers. Factory reset, password and settings commands are left out on purpose, and a test checks that none is ever sent | `RecorderProtocol.swift` | `RecorderProtocol.kt` |
+| Bluetooth, with background reconnect | `BLELink.swift` | `BleLink.kt`, `Gatt.kt` |
+| List, download with resume, delete, clock, info | `RecorderClient.swift` | `RecorderClient.kt` |
+| Recognises the audio by its bytes. Opus and AMR can be played | `RecorderAudio.swift` | `RecorderAudio.kt`, `OggOpus.kt` |
+| Pairing, sync, and deletion from the recorder: off until the user turns it on, and then only recordings Callfolio has saved, after the keep period, once a download from that recorder has been verified | `RecorderSync.swift` | `RecorderCore.kt`, `RecorderSync.kt` |
+| Plays the recorder's side, for tests | `FakeRecorder.swift` | `FakeRecorder.kt` |
+
+`ios/tools/fake-recorder.sh` runs the simulated recorder on a Mac over real Bluetooth, so you can work on this without owning the hardware.

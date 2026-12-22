@@ -1,0 +1,11 @@
+name: An idea or a recipe
+description: Something Callfolio should do, a place it should save to, or a recipe that works well for you
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes: { label: "What would you like?", description: "For a recipe: its name, when to use it, its sections and its instructions." }
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: "What do you do today instead?" }
