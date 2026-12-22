@@ -1,0 +1,5 @@
+module OpenCoreAMRNB {
+    header "interf_dec.h"
+    header "dec_if.h"
+    export *
+}

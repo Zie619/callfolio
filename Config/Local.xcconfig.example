@@ -1,0 +1,7 @@
+// Copy to Config/Local.xcconfig. Git ignores that file, so your identity stays on your Mac.
+// Your team id: Xcode › Settings › Accounts, or developer.apple.com › Membership.
+APP_TEAM = ABCDE12345
+// Any id that is unique to you.
+APP_BUNDLE_ID = com.yourname.callfolio
+// Optional: turns on saving to Google Drive. How to get one: docs/GOOGLE_DRIVE.md
+// GOOGLE_CLIENT_ID = 1234567890-abc.apps.googleusercontent.com

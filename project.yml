@@ -1,0 +1,105 @@
+name: Callfolio
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Config/Callfolio.xcconfig
+  Release: Config/Callfolio.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "0.2.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: $(APP_TEAM)
+packages:
+  # WhisperKit (speech to text) and SpeakerKit (who spoke when), both on the phone. MIT.
+  Argmax:
+    url: https://github.com/argmaxinc/argmax-oss-swift
+    exactVersion: 1.2.0
+targets:
+  Callfolio:
+    type: application
+    platform: iOS
+    sources:
+      - path: Callfolio
+      - path: Shared
+    info:
+      path: Callfolio/Info.plist
+      properties:
+        CFBundleDisplayName: Callfolio
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        NSMicrophoneUsageDescription: "Callfolio records a meeting when you tap Record."
+        NSBluetoothAlwaysUsageDescription: "Callfolio connects to your call recorder to download new calls."
+        NSLocalNetworkUsageDescription: "Callfolio can write notes with a model that runs on your own computer, such as Ollama."
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        LSApplicationQueriesSchemes: [obsidian]
+        # For saving to Google Drive. Set it in Config/Local.xcconfig (docs/GOOGLE_DRIVE.md); empty: no Drive option.
+        GoogleClientID: $(GOOGLE_CLIENT_ID)
+        CFBundleURLTypes:
+          - CFBundleURLName: $(PRODUCT_BUNDLE_IDENTIFIER)
+            CFBundleURLSchemes: [callfolio]
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        ITSAppUsesNonExemptEncryption: false
+        UIBackgroundModes: [audio, bluetooth-central, fetch]
+        NSSupportsLiveActivities: true
+        BGTaskSchedulerPermittedIdentifiers: [$(PRODUCT_BUNDLE_IDENTIFIER).recorder-sync]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Audio
+            LSHandlerRank: Alternate
+            LSItemContentTypes: [public.audio, public.mpeg-4-audio, public.mp3, com.microsoft.waveform-audio, org.xiph.ogg-audio, public.aac-audio]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID)
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+    dependencies:
+      - framework: Vendor/OpenCoreAMRNB.xcframework
+        embed: false
+      - target: CallfolioWidgets
+      - package: Argmax
+        product: WhisperKit
+      - package: Argmax
+        product: SpeakerKit
+    scheme:
+      testTargets: [CallfolioTests]
+  # The recorder's status on the Lock Screen and in the Dynamic Island (a Live Activity), embedded in Callfolio.
+  CallfolioWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: CallfolioWidgets
+      - path: Shared
+    info:
+      path: CallfolioWidgets/Info.plist
+      properties:
+        CFBundleDisplayName: Callfolio
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).widgets
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        ENABLE_PREVIEWS: YES
+  CallfolioTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: CallfolioTests
+    dependencies:
+      - target: Callfolio
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: $(APP_BUNDLE_ID).tests
