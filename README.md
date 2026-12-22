@@ -108,7 +108,7 @@ It needs Android 10 or later on a 64-bit ARM phone, which is almost any recent o
 
 ### iPhone
 
-Apple doesn't let people install an app straight from a web page, so there is one more step: a free tool signs Callfolio with your own Apple ID. You need iOS 18 or later.
+**The App Store version is with Apple for review.** Until it's there, you can install Callfolio yourself. Apple doesn't let people install an app straight from a web page, so there is one more step: a free tool signs Callfolio with your own Apple ID. You need iOS 18 or later.
 
 **With [SideStore](https://docs.sidestore.io/docs/installation/prerequisites),** which needs a computer only the first time:
 
@@ -157,7 +157,7 @@ The protocol is written down in [docs/PROTOCOL.md](docs/PROTOCOL.md), so you can
 
 ## How far along is it?
 
-Version 0.3, and young. Both apps have been tested in simulators from start to finish, with real speech models, and both have a suite of automatic tests. The cloud services are tested against stand-ins that answer the way their documentation says, not yet with every real account. The ready-made iPhone file is new, and nobody has reported back yet on installing it with SideStore or AltStore. If something doesn't work with your provider, phone or recorder, please [open an issue](../../issues/new/choose).
+Young: version 0.3 can be downloaded here, and iPhone 1.0 is waiting for Apple's review. Both apps have been tested in simulators from start to finish, with real speech models, and both have a suite of automatic tests. The cloud services are tested against stand-ins that answer the way their documentation says, not yet with every real account. The ready-made iPhone file is new, and nobody has reported back yet on installing it with SideStore or AltStore. If something doesn't work with your provider, phone or recorder, please [open an issue](../../issues/new/choose).
 
 ## How it is built
 
