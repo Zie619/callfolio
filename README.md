@@ -102,27 +102,39 @@ You download one once, in Settings. On Android, the two large ones need a phone 
 
 ### Android
 
-You need Android 10 or later on a 64-bit ARM phone, which is almost any recent one.
+**[Download Callfolio.apk](../../releases/latest/download/Callfolio.apk)** on the phone and open it. Android asks once whether your browser may install apps.
 
-Download the APK from the [latest release](../../releases/latest) and open it. Android asks once whether your browser may install apps. Or build it yourself, with JDK 21 and the Android SDK:
-
-```sh
-git clone <this repository> callfolio && cd callfolio/android
-./gradlew installDebug        # with the phone plugged in and USB debugging on
-```
+It needs Android 10 or later on a 64-bit ARM phone, which is almost any recent one. For updates, add this page to [Obtainium](https://github.com/ImranR98/Obtainium), or download the new version over the old one. Your calls stay.
 
 ### iPhone
 
-You need a Mac with Xcode 26, an iPhone with iOS 18 or later, and an Apple ID.
+Apple doesn't let people install an app straight from a web page, so there is one more step: a free tool signs Callfolio with your own Apple ID. You need iOS 18 or later.
+
+**With [SideStore](https://docs.sidestore.io/docs/installation/prerequisites),** which needs a computer only the first time:
+
+1. Install SideStore by following its guide.
+2. In SideStore, add this source, then install Callfolio from it. Updates show up there too.
+
+   ```
+   https://raw.githubusercontent.com/<owner>/callfolio/main/altstore.json
+   ```
+
+[AltStore](https://faq.altstore.io) takes the same source. Or put **[Callfolio.ipa](../../releases/latest/download/Callfolio.ipa)** on the phone with [Sideloadly](https://sideloadly.io) on a Mac or Windows computer.
+
+With a free Apple ID, Apple makes these apps [stop opening after 7 days](https://faq.altstore.io/altstore-classic/your-altstore) unless they are refreshed, and allows three of them at a time. The tools above can refresh them for you. Your calls stay.
+
+### Build it yourself
 
 ```sh
-brew install xcodegen
-git clone <this repository> callfolio && cd callfolio/ios
-cp Config/Local.xcconfig.example Config/Local.xcconfig   # then put in your team id and an app id
-tools/install-iphone.sh                                  # with the iPhone plugged in
-```
+git clone https://github.com/<owner>/callfolio && cd callfolio
 
-With a free Apple ID, apps you install this way stop opening after 7 days and need installing again. A paid developer account makes that a year.
+# Android: JDK 21, the Android SDK, and the phone plugged in with USB debugging on
+cd android && ./gradlew installDebug
+
+# iPhone: a Mac with Xcode 26, `brew install xcodegen`, and the iPhone plugged in
+cd ios && cp Config/Local.xcconfig.example Config/Local.xcconfig   # put in your team id and an app id
+tools/install-iphone.sh
+```
 
 To look around first, start either app [with made-up calls](CONTRIBUTING.md#look-around-with-made-up-calls).
 
@@ -145,7 +157,7 @@ The protocol is written down in [docs/PROTOCOL.md](docs/PROTOCOL.md), so you can
 
 ## How far along is it?
 
-Version 0.3, and young. Both apps have been tested in simulators from start to finish, with real speech models, and both have a suite of automatic tests. The cloud services are tested against stand-ins that answer the way their documentation says, not yet with every real account. If something doesn't work with your provider, phone or recorder, please [open an issue](../../issues/new/choose).
+Version 0.3, and young. Both apps have been tested in simulators from start to finish, with real speech models, and both have a suite of automatic tests. The cloud services are tested against stand-ins that answer the way their documentation says, not yet with every real account. The ready-made iPhone file is new, and nobody has reported back yet on installing it with SideStore or AltStore. If something doesn't work with your provider, phone or recorder, please [open an issue](../../issues/new/choose).
 
 ## How it is built
 

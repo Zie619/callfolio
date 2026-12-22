@@ -69,8 +69,9 @@ Start from `GoogleDrive.swift` and `DriveApi.kt`. Whatever you add has to:
 - ask for the smallest permission the service offers
 - keep its sign-in on the phone
 
-## Release an Android version
+## Make a release
 
-1. Raise `versionCode` and `versionName` in `android/app/build.gradle.kts`.
-2. Put your signing key in `android/keystore.properties`, which Git ignores: `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. Use the same key every time, or phones will refuse the update.
-3. Run `./gradlew assembleRelease` and attach `app/build/outputs/apk/release/app-release.apk` to a GitHub release.
+1. Raise the version in `android/app/build.gradle.kts` (`versionCode` and `versionName`) and in `ios/project.yml` (`MARKETING_VERSION` and `CURRENT_PROJECT_VERSION`). Keep the two the same.
+2. **Android:** put the signing key in `android/keystore.properties`, which Git ignores: `storeFile`, `storePassword`, `keyAlias` and `keyPassword`. It has to be the same key every time, or phones refuse the update. Then run `./gradlew assembleRelease`.
+3. **iPhone:** run `REPO=<owner>/callfolio ios/tools/build-ipa.sh`. It makes `ios/build/Callfolio.ipa` without a signature and updates `altstore.json`, which SideStore and AltStore read. Commit that file.
+4. Make a GitHub release with the tag `v` and the version, for example `v0.3.0`, and attach the two files as `Callfolio.apk` and `Callfolio.ipa`. The download links in the README and in `altstore.json` depend on those names.

@@ -10,7 +10,10 @@ import BackgroundTasks
 @MainActor
 final class RecorderSync: ObservableObject {
     static let shared = RecorderSync()
-    static let refreshTaskId = (Bundle.main.bundleIdentifier ?? "callfolio") + ".recorder-sync"
+    /// Read from Info.plist, not built from the bundle id: AltStore, SideStore and Sideloadly change the bundle id when
+    /// they sign the app, and iOS only accepts the id that is in the list.
+    static let refreshTaskId = (Bundle.main.object(forInfoDictionaryKey: "BGTaskSchedulerPermittedIdentifiers") as? [String])?.first
+        ?? "callfolio.recorder-sync"
 
     struct Paired: Codable, Equatable {
         var id: UUID
