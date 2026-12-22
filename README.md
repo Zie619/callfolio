@@ -13,7 +13,7 @@ and saves it to your files, Google Drive or Obsidian. Use your own AI key, or no
 
 `iPhone` &nbsp;·&nbsp; `Android` &nbsp;·&nbsp; `MIT` &nbsp;·&nbsp; `no account · no server · no tracking`
 
-[Install](#install-it) &nbsp;·&nbsp; [Privacy](PRIVACY.md) &nbsp;·&nbsp; [Contribute](CONTRIBUTING.md)
+**[Download for Android](../../releases/latest/download/Callfolio.apk)** &nbsp;·&nbsp; **[Get it on iPhone](#iphone)** &nbsp;·&nbsp; [Privacy](PRIVACY.md) &nbsp;·&nbsp; [Contribute](CONTRIBUTING.md)
 
 </div>
 
