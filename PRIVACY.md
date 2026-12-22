@@ -15,6 +15,12 @@ Callfolio has no server, no account, no analytics, no ads and no crash reporting
 
 What each service does with your data is up to its own terms. Look for its policy on API use, which often differs from its chat app.
 
+## Your permission
+
+Before the first call goes to an AI service outside your own network, or to Soniox, the app asks you and says what will be sent. Without your permission nothing is sent. You can take it back at any time in Settings, with the switch under the service you use. On Android this question is coming in the next version; until then, choosing a service and adding its key is what turns sending on.
+
+What was already sent is then in the hands of that service. To have it deleted, use that service's own settings or support, because Callfolio's makers have no access to it.
+
 ## What stays on the phone
 
 - **Audio.** Inside the app, deleted after 30 days (you can change that). It is never put next to your notes. Audio without a transcript is kept until it has one or you delete the call.
@@ -33,3 +39,11 @@ If you use a call recorder, Settings has a log you can attach to a bug report. I
 ## Other people
 
 A call has at least two people in it. In many places you need everyone's consent to record, and sending a transcript to an AI service can need it as well. Finding out what applies is up to you.
+
+## Deleting your data
+
+Delete a call in the app and its audio, transcript and summary are gone from the phone. Delete the app and everything in it is gone. Notes you saved to a folder or to Google Drive are your own files, so delete those there.
+
+## Questions
+
+Ask on [GitHub](https://github.com/Zie619/callfolio/issues). Please leave private details out, because that page is public. This policy was last changed on December 22, 2026. Changes are listed in [its history](https://github.com/Zie619/callfolio/commits/main/PRIVACY.md).

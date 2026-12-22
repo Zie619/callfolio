@@ -89,6 +89,7 @@ enum Provider: String, CaseIterable, Identifiable {
         if hasOwnAddress && address.isEmpty { return "the address of your model" }
         if needsKey && key == nil { return "your \(name) API key" }
         if model.isEmpty { return "a \(name) model" }
+        if !maySend { return "your permission to send transcripts to \(company)" }
         return nil
     }
 

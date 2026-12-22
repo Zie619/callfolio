@@ -49,6 +49,7 @@ private struct ProviderFields: View {
     @State private var models: [String] = []
     @State private var loading = false
     @State private var problem: String?
+    @State private var asking = false
 
     init(provider: Provider) {
         self.provider = provider
@@ -66,7 +67,10 @@ private struct ProviderFields: View {
         if provider != .local {
             KeyRow(account: provider.rawValue, title: "API key",
                    help: provider.keyPage.map { "Create one at \($0). It stays in this phone's Keychain." } ?? "Only if the service asks for one.",
-                   optional: !provider.needsKey) { Task { await load() } }
+                   optional: !provider.needsKey) {
+                asking = !provider.maySend
+                Task { await load() }
+            }
         }
         HStack {
             Text("Model")
@@ -95,6 +99,10 @@ private struct ProviderFields: View {
         }
         .disabled(loading)
         if let problem { Text(problem).font(.footnote).foregroundStyle(Theme.warnText) }
+        if let service = provider.permissionName, !provider.address.isEmpty {
+            PermissionRow(service: service, title: "Send transcripts to \(provider.company)", detail: Provider.sentToWriter, asking: $asking)
+                .id(service)
+        }
     }
 
     private func load() async {
@@ -117,6 +125,7 @@ struct TranscriptionSection: View {
     @AppStorage(PrefKey.vocabulary) private var vocabulary = ""
     @ObservedObject private var store = WhisperStore.shared
     @State private var editingWords = false
+    @State private var asking = false
 
     private static let codes = ["en", "he", "ar", "zh", "cs", "nl", "fr", "de", "el", "hi", "hu", "id", "it", "ja", "ko", "pl", "pt", "ro", "ru", "es", "sv", "th", "tr", "uk", "vi"]
     private static let languages = codes.map { ($0, Locale(identifier: "en").localizedString(forLanguageCode: $0) ?? $0) }.sorted { $0.1 < $1.1 }
@@ -136,7 +145,12 @@ struct TranscriptionSection: View {
                 }
                 modelRow
             } else {
-                KeyRow(account: Keychain.soniox, title: "Soniox key", help: "Create one at console.soniox.com. It stays in this phone's Keychain.")
+                KeyRow(account: Keychain.soniox, title: "Soniox key", help: "Create one at console.soniox.com. It stays in this phone's Keychain.") {
+                    asking = !Permission.has(Permission.soniox)
+                }
+                PermissionRow(service: Permission.soniox, title: "Send audio to Soniox",
+                              detail: "To transcribe a call, Callfolio sends its audio and your names and jargon. Both are deleted there once the transcript is back.",
+                              asking: $asking)
             }
             Picker("Language spoken", selection: $spokenLanguage) {
                 Text("Detect").tag("auto")
@@ -192,6 +206,35 @@ struct TranscriptionSection: View {
             if let error = store.error { Text(error).font(.footnote).foregroundStyle(Theme.warnText) }
         }
         .padding(.vertical, 2)
+    }
+}
+
+/// The user's OK to send calls to one service: a question right after they add its key, and a switch to change it later.
+struct PermissionRow: View {
+    let title: String
+    let detail: String
+    @Binding var asking: Bool
+    @AppStorage private var allowed: Bool
+
+    init(service: String, title: String, detail: String, asking: Binding<Bool>) {
+        self.title = title
+        self.detail = detail
+        _asking = asking
+        _allowed = AppStorage(wrappedValue: false, Permission.key(service))
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Toggle(title, isOn: $allowed)
+            Text(allowed ? detail : "\(detail) Off: nothing is sent.").font(.caption).foregroundStyle(Theme.secondary)
+            Link("Privacy policy", destination: Permission.policy).font(.caption)
+        }
+        .alert("\(title)?", isPresented: $asking) {
+            Button("Allow") { allowed = true }
+            Button("Don't Allow", role: .cancel) { allowed = false }
+        } message: {
+            Text("\(detail) You can change this in Settings.")
+        }
     }
 }
 

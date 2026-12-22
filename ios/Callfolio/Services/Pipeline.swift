@@ -225,6 +225,9 @@ final class Pipeline: ObservableObject {
         guard let key = Keychain.get(Keychain.soniox) else {
             throw APIError.missingKey("Add your Soniox key in Settings, or switch to Whisper, which is free.")
         }
+        guard Permission.has(Permission.soniox) else {
+            throw APIError.missingKey("Allow sending audio to Soniox in Settings, or switch to Whisper, which stays on this phone.")
+        }
         let client = SonioxClient(apiKey: key)
         if call.remoteJobId == nil {
             // Left by a try that stopped between the upload and the job.

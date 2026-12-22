@@ -94,4 +94,31 @@ final class ProviderTests: XCTestCase {
         UserDefaults.standard.set("status: unread\n---\n\ntype: source", forKey: PrefKey.extraFrontmatter)
         XCTAssertEqual(Prefs.extraFrontmatter, ["status: unread", "type: source"])
     }
+
+    /// Apple's guideline 5.1.2(i), and the promise in PRIVACY.md: no OK, nothing sent.
+    func testNothingIsSentWithoutPermission() throws {
+        let d = UserDefaults.standard
+        let old = (d.string(forKey: PrefKey.provider), d.string(forKey: Provider.custom.addressPrefKey), d.string(forKey: Provider.custom.modelPrefKey))
+        defer {
+            d.set(old.0, forKey: PrefKey.provider)
+            d.set(old.1, forKey: Provider.custom.addressPrefKey)
+            d.set(old.2, forKey: Provider.custom.modelPrefKey)
+            for host in ["api.example.com", "other.example.com"] { d.removeObject(forKey: Permission.key("custom.\(host)")) }
+        }
+        d.set("custom", forKey: PrefKey.provider)
+        d.set("some-model", forKey: Provider.custom.modelPrefKey)
+        d.set("https://api.example.com/v1", forKey: Provider.custom.addressPrefKey)
+        XCTAssertFalse(Provider.custom.maySend)
+        XCTAssertThrowsError(try NoteWriter.current()) { XCTAssertTrue($0.localizedDescription.contains("api.example.com"), $0.localizedDescription) }
+
+        Permission.set(true, for: try XCTUnwrap(Provider.custom.permissionName))
+        XCTAssertNoThrow(try NoteWriter.current())
+        d.set("https://other.example.com/v1", forKey: Provider.custom.addressPrefKey)
+        XCTAssertThrowsError(try NoteWriter.current(), "another address needs its own OK")
+
+        d.set("http://192.168.1.20:11434/v1", forKey: Provider.custom.addressPrefKey)
+        XCTAssertNil(Provider.custom.permissionName, "the user's own network needs no OK")
+        XCTAssertNoThrow(try NoteWriter.current())
+        for p in Provider.allCases where p.needsKey { XCTAssertNotNil(p.permissionName, p.name) }
+    }
 }

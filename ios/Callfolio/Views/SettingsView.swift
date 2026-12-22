@@ -47,6 +47,8 @@ struct SettingsView: View {
                 }
 
                 Section {
+                    Link("Privacy policy", destination: Permission.policy)
+                    Link("Help and source code", destination: Permission.project)
                     LabeledContent("Version", value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
                 }
             }

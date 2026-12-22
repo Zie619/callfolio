@@ -96,7 +96,11 @@ struct CallsView: View {
         if let m = Provider.current.missing { missing.append(m) }
         if Prefs.useWhisper {
             if !Prefs.whisperModel.isDownloaded { missing.append("a speech model") }
-        } else if !Keychain.has(Keychain.soniox) { missing.append("your Soniox key") }
+        } else if !Keychain.has(Keychain.soniox) {
+            missing.append("your Soniox key")
+        } else if !Permission.has(Permission.soniox) {
+            missing.append("your permission to send audio to Soniox")
+        }
         if Prefs.destination == .drive && !drive.isConnected { missing.append("Google Drive") }
         guard !missing.isEmpty else { return nil }
         let list = missing.count > 1 ? missing.dropLast().joined(separator: ", ") + " and " + missing.last! : missing[0]
