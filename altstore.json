@@ -1,0 +1,41 @@
+{
+  "name": "Callfolio",
+  "website": "https://github.com/Zie619/callfolio",
+  "tintColor": "#F5A623",
+  "apps": [
+    {
+      "name": "Callfolio",
+      "bundleIdentifier": "app.callfolio",
+      "developerName": "Callfolio contributors",
+      "subtitle": "Calls and meetings become notes",
+      "localizedDescription": "Turns calls and meetings into notes in a place you own. Transcribes on the phone, and uses your own AI key.",
+      "tintColor": "#F5A623",
+      "category": "productivity",
+      "iconURL": "https://raw.githubusercontent.com/Zie619/callfolio/main/ios/Callfolio/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png",
+      "screenshots": [
+        "https://raw.githubusercontent.com/Zie619/callfolio/main/docs/images/iphone-calls.png",
+        "https://raw.githubusercontent.com/Zie619/callfolio/main/docs/images/iphone-detail.png",
+        "https://raw.githubusercontent.com/Zie619/callfolio/main/docs/images/iphone-recipes.png",
+        "https://raw.githubusercontent.com/Zie619/callfolio/main/docs/images/iphone-settings.png"
+      ],
+      "versions": [
+        {
+          "version": "0.3.0",
+          "buildVersion": "1",
+          "date": "2026-12-22",
+          "downloadURL": "https://github.com/Zie619/callfolio/releases/download/v0.3.0/Callfolio.ipa",
+          "size": 1672322,
+          "minOSVersion": "18.0"
+        }
+      ],
+      "appPermissions": {
+        "entitlements": [],
+        "privacy": {
+          "NSBluetoothAlwaysUsageDescription": "Callfolio connects to your call recorder to download new calls.",
+          "NSLocalNetworkUsageDescription": "Callfolio can write notes with a model that runs on your own computer, such as Ollama.",
+          "NSMicrophoneUsageDescription": "Callfolio records a meeting when you tap Record."
+        }
+      }
+    }
+  ]
+}

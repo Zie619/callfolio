@@ -116,7 +116,7 @@ Apple doesn't let people install an app straight from a web page, so there is on
 2. In SideStore, add this source, then install Callfolio from it. Updates show up there too.
 
    ```
-   https://raw.githubusercontent.com/<owner>/callfolio/main/altstore.json
+   https://raw.githubusercontent.com/Zie619/callfolio/main/altstore.json
    ```
 
 [AltStore](https://faq.altstore.io) takes the same source. Or put **[Callfolio.ipa](../../releases/latest/download/Callfolio.ipa)** on the phone with [Sideloadly](https://sideloadly.io) on a Mac or Windows computer.
@@ -126,7 +126,7 @@ With a free Apple ID, Apple makes these apps [stop opening after 7 days](https:/
 ### Build it yourself
 
 ```sh
-git clone https://github.com/<owner>/callfolio && cd callfolio
+git clone https://github.com/Zie619/callfolio && cd callfolio
 
 # Android: JDK 21, the Android SDK, and the phone plugged in with USB debugging on
 cd android && ./gradlew installDebug
